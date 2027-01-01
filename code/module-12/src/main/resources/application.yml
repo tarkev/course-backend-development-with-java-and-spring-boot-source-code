@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: order-management
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 2000
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://identity.tarkev.com
+          audiences: order-management-api
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+  endpoint:
+    health:
+      show-details: never
+      group:
+        readiness:
+          include: readinessState, db
+  observations:
+    annotations:
+      enabled: true
+  metrics:
+    tags:
+      version: ${spring.application.version:unknown}
+payment:
+  provider:
+    connect-timeout: 1s
+    read-timeout: 5s

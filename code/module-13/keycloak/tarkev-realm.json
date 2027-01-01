@@ -1,0 +1,77 @@
+{
+  "realm": "tarkev",
+  "enabled": true,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Order Management administrator" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "order-management-local",
+      "name": "Local development client",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "order-management-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "6f1c2a52-3b0e-4d6b-9a41-2c7e5d8f0a11",
+      "username": "ana",
+      "email": "ana@example.com",
+      "firstName": "Ana",
+      "lastName": "Customer",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "local-only", "temporary": false }]
+    },
+    {
+      "id": "0d9e7b3c-58a4-4f2e-b6c1-8e3a1f4d7c22",
+      "username": "ben",
+      "email": "ben@example.com",
+      "firstName": "Ben",
+      "lastName": "Customer",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "local-only", "temporary": false }]
+    },
+    {
+      "id": "a3b5c7d9-1e2f-4a6b-8c0d-9e8f7a6b5c33",
+      "username": "admin",
+      "email": "admin@example.com",
+      "firstName": "Ada",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "enabled": true,
+      "realmRoles": ["ADMIN"],
+      "credentials": [{ "type": "password", "value": "local-only", "temporary": false }]
+    }
+  ]
+}

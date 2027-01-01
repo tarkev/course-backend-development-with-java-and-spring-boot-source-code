@@ -1,0 +1,10 @@
+{
+  "priority": 10,
+  "request": { "method": "POST", "url": "/payments" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "approved", "reference": "pay_{{randomValue length=10 type='ALPHANUMERIC'}}" },
+    "transformers": ["response-template"]
+  }
+}

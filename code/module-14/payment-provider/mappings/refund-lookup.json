@@ -1,0 +1,8 @@
+{
+  "request": { "method": "GET", "urlPath": "/refunds" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "succeeded", "reference": "ref_late000001" }
+  }
+}

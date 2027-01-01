@@ -1,0 +1,13 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST", "url": "/refunds",
+    "bodyPatterns": [{ "matchesJsonPath": "$[?(@.amount == 106)]" }]
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 8000,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "succeeded", "reference": "ref_late000001" }
+  }
+}

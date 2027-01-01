@@ -1,0 +1,8 @@
+payment:
+  provider:
+    base-url: http://payment-provider.invalid
+    connect-timeout: 1s
+    read-timeout: 5s
+refund:
+  requests:
+    enabled: true

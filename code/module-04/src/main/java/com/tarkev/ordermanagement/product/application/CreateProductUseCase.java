@@ -1,0 +1,22 @@
+package com.tarkev.ordermanagement.product.application;
+
+import com.tarkev.ordermanagement.product.domain.Product;
+import com.tarkev.ordermanagement.product.domain.ProductId;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CreateProductUseCase {
+
+    private final ProductRepository productRepository;
+
+    public CreateProductUseCase(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    public Product execute(CreateProductCommand command) {
+        Product product = Product.create(
+                ProductId.newId(), command.name(), command.priceCents());
+        productRepository.save(product);
+        return product;
+    }
+}

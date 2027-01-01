@@ -1,0 +1,12 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST", "url": "/refunds",
+    "bodyPatterns": [{ "matchesJsonPath": "$[?(@.amount == 105)]" }]
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "rejected", "reason": "payment_not_refundable" }
+  }
+}

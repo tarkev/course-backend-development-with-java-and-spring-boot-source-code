@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_management
+    username: order_management
+    password: local-only
+logging:
+  level:
+    com.tarkev.ordermanagement: DEBUG

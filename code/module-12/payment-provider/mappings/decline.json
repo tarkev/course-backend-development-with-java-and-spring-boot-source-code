@@ -1,0 +1,12 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST", "url": "/payments",
+    "bodyPatterns": [{ "matchesJsonPath": "$[?(@.amount == 101)]" }]
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "declined" }
+  }
+}

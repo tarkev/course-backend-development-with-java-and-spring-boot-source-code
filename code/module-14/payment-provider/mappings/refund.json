@@ -1,0 +1,10 @@
+{
+  "priority": 10,
+  "request": { "method": "POST", "url": "/refunds" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "status": "succeeded", "reference": "ref_{{randomValue length=10 type='ALPHANUMERIC'}}" },
+    "transformers": ["response-template"]
+  }
+}
